@@ -1,0 +1,550 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-tertiary: #0f3460;
+    --accent: #e94560;
+    --accent-hover: #ff6b6b;
+    --text-primary: #eaeaea;
+    --text-secondary: #a0a0a0;
+    --border-color: #2a2a4a;
+    --success: #4ade80;
+    --canvas-bg: #0a0a1a;
+    --grid-color: #2a2a4a;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+    overflow: hidden;
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height for mobile */
+}
+
+/* App Container */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+}
+
+/* Header */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.app-header h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.unit-toggle {
+    display: flex;
+    gap: 15px;
+}
+
+.unit-toggle label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.unit-toggle input[type="radio"] {
+    accent-color: var(--accent);
+    width: 18px;
+    height: 18px;
+}
+
+/* Main Content */
+.main-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Control Panel */
+.control-panel {
+    width: 320px;
+    min-width: 280px;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    overflow-y: auto;
+    padding-bottom: 20px;
+    flex-shrink: 0;
+}
+
+/* Mobile Panel Toggle Button */
+.panel-toggle {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 1000;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.panel-toggle:hover {
+    background: var(--accent-hover);
+    transform: scale(1.05);
+}
+
+.panel-toggle:active {
+    transform: scale(0.95);
+}
+
+.control-section {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.control-section h2 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+/* Mode Tabs */
+.mode-tabs {
+    display: flex;
+    gap: 8px;
+}
+
+.mode-tab {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mode-tab:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+}
+
+.mode-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+/* Control Groups */
+.control-group {
+    margin-bottom: 15px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.control-group label span:not(.unit) {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.control-group select,
+.control-group input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-size: 16px; /* Prevents iOS zoom on focus */
+}
+
+.control-group select:focus,
+.control-group input[type="number"]:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* Range Sliders - Touch Friendly */
+.control-group input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--bg-primary);
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    margin: 8px 0;
+}
+
+.control-group input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.control-group input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+}
+
+.control-group input[type="range"]::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    border: none;
+}
+
+/* Checkboxes */
+.control-group input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+}
+
+/* Export Buttons */
+.export-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.export-btn {
+    padding: 12px 12px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.export-btn:hover,
+.export-btn:active {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+/* Canvas Panel */
+.canvas-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--canvas-bg);
+    min-width: 0;
+}
+
+/* Canvas Toolbar */
+.canvas-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.canvas-toolbar button {
+    padding: 8px 14px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.canvas-toolbar button:hover,
+.canvas-toolbar button:active {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.canvas-toolbar button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+.zoom-level {
+    margin-left: auto;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Canvas Container */
+.canvas-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    touch-action: none; /* Prevent default touch behaviors */
+}
+
+#main-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+/* Canvas Info */
+.canvas-info {
+    padding: 6px 15px;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-family: 'Consolas', 'Monaco', monospace;
+    flex-shrink: 0;
+}
+
+/* Scrollbar Styling */
+.control-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+.control-panel::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+.control-panel::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+.control-panel::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* ==================== */
+/* RESPONSIVE - TABLET  */
+/* ==================== */
+@media (max-width: 1024px) {
+    .control-panel {
+        width: 280px;
+        min-width: 260px;
+    }
+}
+
+/* ==================== */
+/* RESPONSIVE - MOBILE  */
+/* ==================== */
+@media (max-width: 768px) {
+    html {
+        font-size: 14px;
+    }
+
+    .app-header {
+        padding: 10px 15px;
+    }
+
+    .app-header h1 {
+        font-size: 1.1rem;
+    }
+
+    .main-content {
+        flex-direction: column-reverse;
+    }
+
+    /* Panel Toggle Button */
+    .panel-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Control Panel - Slide up from bottom */
+    .control-panel {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: 70vh;
+        min-width: unset;
+        border-right: none;
+        border-top: 1px solid var(--border-color);
+        border-radius: 20px 20px 0 0;
+        transform: translateY(100%);
+        transition: transform 0.3s ease-out;
+        z-index: 999;
+        padding-top: 10px;
+    }
+
+    .control-panel.open {
+        transform: translateY(0);
+    }
+
+    /* Drag handle indicator */
+    .control-panel::before {
+        content: '';
+        display: block;
+        width: 40px;
+        height: 4px;
+        background: var(--border-color);
+        border-radius: 2px;
+        margin: 0 auto 10px;
+    }
+
+    /* Canvas takes full remaining space */
+    .canvas-panel {
+        flex: 1;
+        height: 100%;
+    }
+
+    /* Toolbar adjustments */
+    .canvas-toolbar {
+        padding: 6px 10px;
+        gap: 6px;
+    }
+
+    .canvas-toolbar button {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+
+    .zoom-level {
+        display: none;
+    }
+
+    /* Canvas info */
+    .canvas-info {
+        padding: 4px 10px;
+        font-size: 0.75rem;
+    }
+
+    /* Make sliders more touch-friendly */
+    .control-group input[type="range"]::-webkit-slider-thumb {
+        width: 28px;
+        height: 28px;
+    }
+
+    .control-group input[type="range"]::-moz-range-thumb {
+        width: 28px;
+        height: 28px;
+    }
+
+    /* Larger tap targets */
+    .mode-tab {
+        padding: 14px 10px;
+    }
+
+    .export-btn {
+        padding: 14px 10px;
+    }
+}
+
+/* ======================== */
+/* RESPONSIVE - SMALL PHONE */
+/* ======================== */
+@media (max-width: 480px) {
+    .app-header h1 {
+        font-size: 1rem;
+    }
+
+    .unit-toggle {
+        gap: 10px;
+    }
+
+    .unit-toggle label {
+        font-size: 0.8rem;
+    }
+
+    .control-section {
+        padding: 12px;
+    }
+
+    .control-section h2 {
+        font-size: 0.8rem;
+    }
+
+    .export-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .canvas-toolbar button {
+        min-width: 40px;
+        min-height: 40px;
+        padding: 6px 8px;
+    }
+}
+
+/* Landscape phone */
+@media (max-height: 500px) and (orientation: landscape) {
+    .control-panel {
+        max-height: 85vh;
+    }
+
+    .panel-toggle {
+        bottom: 10px;
+        left: 10px;
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+}
+
+/* Safe area for notched phones */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .control-panel {
+        padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+
+    .panel-toggle {
+        bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+}

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Rocket Fin & Nose Cone Generator</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>Rocket Section Generator</h1>
+            <div class="unit-toggle">
+                <label>
+                    <input type="radio" name="units" value="mm" checked> mm
+                </label>
+                <label>
+                    <input type="radio" name="units" value="inch"> inch
+                </label>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel - Controls -->
+            <aside class="control-panel">
+                <!-- Mode Selection -->
+                <div class="control-section">
+                    <h2>Design Mode</h2>
+                    <div class="mode-tabs">
+                        <button class="mode-tab active" data-mode="nosecone">Nose Cone</button>
+                        <button class="mode-tab" data-mode="fin">Fin</button>
+                    </div>
+                </div>
+
+                <!-- Nose Cone Controls -->
+                <div id="nosecone-controls" class="control-section">
+                    <h2>Nose Cone Profile</h2>
+                    <div class="control-group">
+                        <label for="nosecone-type">Profile Type</label>
+                        <select id="nosecone-type">
+                            <option value="conical">Conical</option>
+                            <option value="ogive">Tangent Ogive</option>
+                            <option value="secant-ogive">Secant Ogive</option>
+                            <option value="elliptical">Elliptical</option>
+                            <option value="parabolic">Parabolic</option>
+                            <option value="power">Power Series</option>
+                            <option value="haack">Haack Series (LD-Haack)</option>
+                            <option value="vonkarman">Von Karman</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="nc-length">Length: <span id="nc-length-val">100</span> <span class="unit">mm</span></label>
+                        <input type="range" id="nc-length" min="20" max="300" value="100" step="1">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="nc-diameter">Base Diameter: <span id="nc-diameter-val">40</span> <span class="unit">mm</span></label>
+                        <input type="range" id="nc-diameter" min="10" max="150" value="40" step="1">
+                    </div>
+
+                    <!-- Shape-specific parameters -->
+                    <div id="nc-shape-params">
+                        <div class="control-group" id="nc-k-factor-group" style="display: none;">
+                            <label for="nc-k-factor">K Factor: <span id="nc-k-factor-val">0.5</span></label>
+                            <input type="range" id="nc-k-factor" min="0" max="1" value="0.5" step="0.01">
+                        </div>
+
+                        <div class="control-group" id="nc-power-group" style="display: none;">
+                            <label for="nc-power">Power (n): <span id="nc-power-val">0.5</span></label>
+                            <input type="range" id="nc-power" min="0.1" max="1" value="0.5" step="0.01">
+                        </div>
+
+                        <div class="control-group" id="nc-haack-c-group" style="display: none;">
+                            <label for="nc-haack-c">C Factor: <span id="nc-haack-c-val">0.33</span></label>
+                            <input type="range" id="nc-haack-c" min="0" max="0.67" value="0.33" step="0.01">
+                        </div>
+
+                        <div class="control-group" id="nc-ogive-radius-group" style="display: none;">
+                            <label for="nc-ogive-radius">Ogive Radius: <span id="nc-ogive-radius-val">200</span> <span class="unit">mm</span></label>
+                            <input type="range" id="nc-ogive-radius" min="50" max="500" value="200" step="1">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="nc-shoulder">Shoulder Length: <span id="nc-shoulder-val">20</span> <span class="unit">mm</span></label>
+                        <input type="range" id="nc-shoulder" min="0" max="50" value="20" step="1">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="nc-wall">Wall Thickness: <span id="nc-wall-val">3</span> <span class="unit">mm</span></label>
+                        <input type="range" id="nc-wall" min="1" max="10" value="3" step="0.5">
+                    </div>
+                </div>
+
+                <!-- Fin Controls -->
+                <div id="fin-controls" class="control-section" style="display: none;">
+                    <h2>Fin Planform</h2>
+                    <div class="control-group">
+                        <label for="fin-planform">Planform Shape</label>
+                        <select id="fin-planform">
+                            <option value="trapezoidal">Trapezoidal</option>
+                            <option value="clipped-delta">Clipped Delta</option>
+                            <option value="rectangular">Rectangular</option>
+                            <option value="elliptical">Elliptical</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="fin-root">Root Chord: <span id="fin-root-val">80</span> <span class="unit">mm</span></label>
+                        <input type="range" id="fin-root" min="20" max="200" value="80" step="1">
+                    </div>
+
+                    <div class="control-group" id="fin-tip-group">
+                        <label for="fin-tip">Tip Chord: <span id="fin-tip-val">40</span> <span class="unit">mm</span></label>
+                        <input type="range" id="fin-tip" min="0" max="150" value="40" step="1">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="fin-span">Span: <span id="fin-span-val">60</span> <span class="unit">mm</span></label>
+                        <input type="range" id="fin-span" min="10" max="150" value="60" step="1">
+                    </div>
+
+                    <div class="control-group" id="fin-sweep-group">
+                        <label for="fin-sweep">Sweep Angle: <span id="fin-sweep-val">30</span>&deg;</label>
+                        <input type="range" id="fin-sweep" min="0" max="60" value="30" step="1">
+                    </div>
+
+                    <h2>Airfoil Cross-Section</h2>
+                    <div class="control-group">
+                        <label for="fin-airfoil">Airfoil Type</label>
+                        <select id="fin-airfoil">
+                            <option value="flat">Flat Plate</option>
+                            <option value="beveled">Beveled (Double Wedge)</option>
+                            <option value="diamond">Diamond</option>
+                            <option value="naca0006">NACA 0006</option>
+                            <option value="naca0009">NACA 0009</option>
+                            <option value="naca0012">NACA 0012</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="fin-thickness">Thickness: <span id="fin-thickness-val">3</span> <span class="unit">mm</span></label>
+                        <input type="range" id="fin-thickness" min="1" max="15" value="3" step="0.5">
+                    </div>
+                </div>
+
+                <!-- Export Section -->
+                <div class="control-section">
+                    <h2>Export</h2>
+                    <div class="control-group">
+                        <label for="export-points">Resolution (points)</label>
+                        <input type="number" id="export-points" value="100" min="20" max="500" step="10">
+                    </div>
+                    <div class="export-buttons">
+                        <button id="export-coords" class="export-btn">Coordinates (TXT)</button>
+                        <button id="export-svg" class="export-btn">SVG</button>
+                        <button id="export-dxf" class="export-btn">DXF</button>
+                        <button id="export-gcode" class="export-btn">G-code</button>
+                    </div>
+                </div>
+
+                <!-- G-code Options (shown when G-code selected) -->
+                <div id="gcode-options" class="control-section" style="display: none;">
+                    <h2>G-code Options</h2>
+                    <div class="control-group">
+                        <label for="gcode-feedrate">Feed Rate: <span id="gcode-feedrate-val">100</span> <span class="unit">mm</span>/min</label>
+                        <input type="range" id="gcode-feedrate" min="10" max="500" value="100" step="10">
+                    </div>
+                    <div class="control-group">
+                        <label for="gcode-spindle">Spindle Speed: <span id="gcode-spindle-val">1000</span> RPM</label>
+                        <input type="range" id="gcode-spindle" min="100" max="5000" value="1000" step="100">
+                    </div>
+                    <div class="control-group">
+                        <label for="gcode-stock">Stock Allowance: <span id="gcode-stock-val">1</span> <span class="unit">mm</span></label>
+                        <input type="range" id="gcode-stock" min="0" max="5" value="1" step="0.5">
+                    </div>
+                    <div class="control-group">
+                        <label for="gcode-passes">Roughing Passes</label>
+                        <input type="number" id="gcode-passes" value="3" min="1" max="10">
+                    </div>
+                    <div class="control-group">
+                        <label>
+                            <input type="checkbox" id="gcode-facing" checked> Include Facing
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Panel - Canvas -->
+            <main class="canvas-panel">
+                <div class="canvas-toolbar">
+                    <button id="zoom-in" title="Zoom In">+</button>
+                    <button id="zoom-out" title="Zoom Out">-</button>
+                    <button id="zoom-fit" title="Fit to View">Fit</button>
+                    <button id="toggle-grid" title="Toggle Grid">Grid</button>
+                    <button id="toggle-dims" title="Toggle Dimensions">Dims</button>
+                    <span class="zoom-level">Zoom: <span id="zoom-percent">100</span>%</span>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="main-canvas"></canvas>
+                </div>
+                <div class="canvas-info">
+                    <span id="mouse-coords">X: 0, Y: 0</span>
+                </div>
+            </main>
+        </div>
+
+        <!-- Mobile Panel Toggle Button -->
+        <button id="panel-toggle" class="panel-toggle" aria-label="Toggle Controls">
+            <span class="toggle-icon">&#9881;</span>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/nosecones.js"></script>
+    <script src="js/fins.js"></script>
+    <script src="js/airfoils.js"></script>
+    <script src="js/canvas.js"></script>
+    <script src="js/export/coords.js"></script>
+    <script src="js/export/svg.js"></script>
+    <script src="js/export/dxf.js"></script>
+    <script src="js/export/gcode.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
